@@ -3,8 +3,6 @@ package com.surya.config;
 import java.util.Arrays;
 import java.util.Collections;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -17,18 +15,25 @@ import org.springframework.security.web.authentication.www.BasicAuthenticationFi
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 @Configuration
 @EnableWebSecurity
 public class AppConfig {
 
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-		http.sessionManagement(Management -> Management.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.authorizeHttpRequests(Authorize -> Authorize.requestMatchers("/api/**").authenticated()
-						.anyRequest().permitAll())
-				.addFilterBefore(new JwtTokenValidator(), BasicAuthenticationFilter.class)
-				.csrf(csrf -> csrf.disable())
-				.cors(cors -> cors.configurationSource(corsConfigurationSource()));
+		http
+			.sessionManagement(Management -> Management.sessionCreationPolicy(
+				SessionCreationPolicy.STATELESS
+			))
+			.authorizeHttpRequests(Authorize -> 
+				Authorize.requestMatchers("/api/**").authenticated()
+				.anyRequest().permitAll()
+			)
+			.csrf(csrf -> csrf.disable())  // Cross Site Resourse Forgery
+			.cors(cors -> cors.configurationSource(corsConfigurationSource()))
+			.addFilterBefore(new JwtTokenValidator(), BasicAuthenticationFilter.class);
 
 		return http.build();
 	}
