@@ -1,4 +1,4 @@
-package com.surya.service;
+package com.surya.service.impl;
 
 import java.util.ArrayList;
 import java.util.List;

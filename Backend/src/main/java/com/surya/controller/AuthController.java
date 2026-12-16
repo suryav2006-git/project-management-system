@@ -19,7 +19,7 @@ import com.surya.modal.User;
 import com.surya.repository.UserRepository;
 import com.surya.request.LoginRequest;
 import com.surya.response.AuthResponse;
-import com.surya.service.CustomUserDetailsImpl;
+import com.surya.service.impl.CustomUserDetailsImpl;
 
 @RestController
 @RequestMapping("/auth")

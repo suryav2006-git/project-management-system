@@ -1,4 +1,4 @@
-package com.surya.service;
+package com.surya.service.impl;
 
 import java.util.Optional;
 
@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.surya.config.JwtProvider;
 import com.surya.modal.User;
 import com.surya.repository.UserRepository;
+import com.surya.service.UserService;
 
 @Service
 public class UserServiceImpl implements UserService {
