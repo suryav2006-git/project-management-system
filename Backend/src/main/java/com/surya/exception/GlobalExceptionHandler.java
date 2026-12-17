@@ -61,4 +61,10 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    // Subscription Exception
+    @ExceptionHandler(SubscriptionException.class)
+    public ResponseEntity<String> handleSubscriptionException(SubscriptionException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
 }

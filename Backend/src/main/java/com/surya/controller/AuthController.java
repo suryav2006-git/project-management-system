@@ -19,6 +19,7 @@ import com.surya.modal.User;
 import com.surya.repository.UserRepository;
 import com.surya.request.LoginRequest;
 import com.surya.response.AuthResponse;
+import com.surya.service.SubscriptionService;
 import com.surya.service.impl.CustomUserDetailsImpl;
 
 @RestController
@@ -33,6 +34,9 @@ public class AuthController {
 
     @Autowired
     private CustomUserDetailsImpl customUserDetailsImpl;
+
+    @Autowired
+    private SubscriptionService subscriptionService;
 
 
     @PostMapping("/signup")
@@ -52,7 +56,10 @@ public class AuthController {
         createdUser.setEmail(user.getEmail());
         createdUser.setFullName(user.getFullName());
 
-        // User savedUser = userRepository.save(createdUser);
+        User savedUser = userRepository.save(createdUser);
+
+        // Create Subscription When User Signup
+        subscriptionService.createSubscription(savedUser);
 
         Authentication authentication = new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword());
 
