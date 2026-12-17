@@ -5,7 +5,11 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+import com.surya.exception.InvitationException;
+import com.surya.exception.ProjectException;
+import com.surya.exception.UserException;
 import com.surya.modal.Chat;
 import com.surya.modal.Project;
 import com.surya.modal.User;
@@ -14,6 +18,7 @@ import com.surya.service.ChatService;
 import com.surya.service.ProjectService;
 import com.surya.service.UserService;
 
+@Service
 public class ProjectServiceImpl implements ProjectService {
 
     @Autowired
@@ -26,7 +31,7 @@ public class ProjectServiceImpl implements ProjectService {
     private UserService userService;
 
     @Override
-    public Project createProject(Project project, User user) throws Exception {
+    public Project createProject(Project project, User user) throws ProjectException {
 
         Project createdProject = new Project();
 
@@ -50,7 +55,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public List<Project> getProjectByTeam(User user, String category, String tag) throws Exception {
+    public List<Project> getProjectByTeam(User user, String category, String tag) throws ProjectException {
 
         List<Project> projects = projectRepository.findByTeamContainingOrOwner(user, user);
 
@@ -67,19 +72,19 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public Project getProjectById(Long projectId) throws Exception {
+    public Project getProjectById(Long projectId) throws ProjectException {
 
         Optional<Project> optionalProject = projectRepository.findById(projectId);
 
         if(optionalProject.isEmpty()) {
-            throw new Exception("Project Not Found With ID : "+ projectId);
+            throw new InvitationException("Project Not Found With ID : "+ projectId);
         }
 
         return optionalProject.get();
     }
 
     @Override
-    public void deleteProject(Long projectId, Long userId) throws Exception {
+    public void deleteProject(Long projectId, Long userId) throws ProjectException {
 
         getProjectById(projectId);
 
@@ -88,7 +93,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public Project updateProject(Project updatedProject, Long id) throws Exception {
+    public Project updateProject(Project updatedProject, Long id) throws ProjectException {
 
         Project project = getProjectById(id);
 
@@ -101,7 +106,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public void addUserToProject(Long projectId, Long userId) throws Exception {
+    public void addUserToProject(Long projectId, Long userId) throws ProjectException, UserException {
 
         Project project = getProjectById(projectId);
         User user = userService.findUserById(userId);
@@ -115,7 +120,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public void removeUserToProject(Long projectId, Long userId) throws Exception {
+    public void removeUserToProject(Long projectId, Long userId) throws ProjectException, UserException {
 
         Project project = getProjectById(projectId);
         User user = userService.findUserById(userId);
@@ -130,7 +135,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public Chat getChatByProjectId(Long projectId) throws Exception {
+    public Chat getChatByProjectId(Long projectId) throws ProjectException {
 
         Project project = getProjectById(projectId);
 
@@ -140,7 +145,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public List<Project> searchProjects(String keyword, User user) throws Exception {
+    public List<Project> searchProjects(String keyword, User user) throws ProjectException {
 
         return projectRepository.findByNameContainingAndTeamContains(keyword, user);
         

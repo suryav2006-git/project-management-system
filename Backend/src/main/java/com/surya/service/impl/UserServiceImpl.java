@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.surya.config.JwtProvider;
+import com.surya.exception.UserException;
 import com.surya.modal.User;
 import com.surya.repository.UserRepository;
 import com.surya.service.UserService;
@@ -18,7 +19,7 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public User findUserProfileByJwt(String jwt) throws Exception {
+    public User findUserProfileByJwt(String jwt) throws UserException {
 
         String email = JwtProvider.getEmailFromToken(jwt);
 
@@ -26,12 +27,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User findUserByEmail(String email) throws Exception {
+    public User findUserByEmail(String email) throws UserException {
 
         User user = userRepository.findByEmail(email);
 
         if(user == null) {
-            throw new Exception("User Not Fount With Email : "+ email);
+            throw new UserException("User Not Found With Email : "+ email);
         }
 
         
@@ -39,12 +40,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User findUserById(Long userId) throws Exception {
+    public User findUserById(Long userId) throws UserException {
         
         Optional<User> optionalUser = userRepository.findById(userId);
         
         if(optionalUser.isEmpty()) {
-            throw new Exception("User Not Found With User ID : "+ userId);
+            throw new UserException("User Not Found With User ID : "+ userId);
         }
  
         return optionalUser.get();
