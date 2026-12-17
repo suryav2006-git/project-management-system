@@ -17,9 +17,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.surya.modal.Chat;
+import com.surya.modal.Invitation;
 import com.surya.modal.Project;
 import com.surya.modal.User;
+import com.surya.request.InviteRequest;
 import com.surya.response.MessageResponse;
+import com.surya.service.InvitationService;
 import com.surya.service.ProjectService;
 import com.surya.service.UserService;
 
@@ -29,6 +32,9 @@ public class ProjectController {
 
     @Autowired
     private ProjectService projectService;
+
+    @Autowired
+    private InvitationService invitationService;
 
     @Autowired
     private UserService userService;
@@ -134,6 +140,37 @@ public class ProjectController {
         return new ResponseEntity<>(chat, HttpStatus.OK);
     }
 
+
+    @PostMapping("/invite")
+    public ResponseEntity<MessageResponse> inviteProject(
+            @RequestBody InviteRequest request,
+            @RequestHeader("Authorization") String jwt
+        ) 
+        throws Exception {
+
+        invitationService.sendInvitation(request.getEmail(), request.getProjectId());
+
+        MessageResponse response = new MessageResponse("User Invitation Sent");
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
+    @GetMapping("/accept_invitation")
+    public ResponseEntity<Invitation> acceptInviteProject(
+            @RequestParam String token,
+            @RequestHeader("Authorization") String jwt
+        ) 
+        throws Exception {
+
+        User user = userService.findUserProfileByJwt(jwt);
+
+        Invitation invitation = invitationService.acceptInvitation(jwt, user.getId());
+
+        projectService.addUserToProject(invitation.getProjectId(), user.getId());
+
+        return new ResponseEntity<>(invitation, HttpStatus.ACCEPTED);
+    }
 
 
 

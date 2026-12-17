@@ -49,4 +49,10 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
     }
 
+    // Issue Exception
+    @ExceptionHandler(IssueException.class)
+    public ResponseEntity<String> handleIssueException(IssueException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
 }
