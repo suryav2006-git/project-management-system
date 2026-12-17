@@ -55,4 +55,10 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    // Chat Exception
+    @ExceptionHandler(ChatException.class)
+    public ResponseEntity<String> handleChatException(ChatException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
 }
