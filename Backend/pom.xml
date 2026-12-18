@@ -137,6 +137,22 @@
 			<artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
 
+		<!-- Razor Pay Dependency -->
+		<dependency>
+			<groupId>com.razorpay</groupId>
+			<artifactId>razorpay-java</artifactId>
+			<version>1.4.10</version>
+		</dependency>
+
+		<!-- JSONObject as its input and output format for Razorpay  -->
+		<dependency>
+			<groupId>org.json</groupId>
+			<artifactId>json</artifactId>
+			<version>20261213</version>
+		</dependency>
+
+
+
 
 	</dependencies>
 

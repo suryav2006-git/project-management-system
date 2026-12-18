@@ -16,7 +16,7 @@ target/
 # Environment variables
 .env
 .env.*
-.gitignore
+
 
 ### IntelliJ IDEA ###
 .idea

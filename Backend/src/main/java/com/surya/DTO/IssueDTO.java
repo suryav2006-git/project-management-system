@@ -1,4 +1,4 @@
-package com.surya;
+package com.surya.DTO;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

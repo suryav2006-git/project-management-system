@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.surya.IssueDTO;
+import com.surya.DTO.IssueDTO;
 import com.surya.exception.IssueException;
 import com.surya.exception.ProjectException;
 import com.surya.exception.UserException;
