@@ -10,7 +10,6 @@ import com.surya.modal.Subscription;
 import com.surya.modal.User;
 import com.surya.repository.SubscriptionRepository;
 import com.surya.service.SubscriptionService;
-import com.surya.service.UserService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -18,7 +17,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class SubscriptionServiceImpl implements SubscriptionService{
 
-    private final UserService userService;
     private final SubscriptionRepository subscriptionRepository;
 
     @Override
